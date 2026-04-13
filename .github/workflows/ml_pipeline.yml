@@ -1,0 +1,51 @@
+name: ML Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas scikit-learn joblib
+
+      - name: Train regression model
+        run: python train.py
+
+      - name: Print metrics to logs
+        run: |
+          python -c "import json; m=json.load(open('metrics.json')); print(f\"MSE: {m['mse']:.6f}\"); print(f\"Rsquared: {m['r2']:.6f}\")"
+
+      - name: Print candidate identity
+        run: echo "completed by: Bavishya S - 2022BCS0067"
+
+      - name: Upload model artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-artifacts
+          path: |
+            model.pkl
+            metrics.json
+
+  report:
+    runs-on: ubuntu-latest
+    needs: train
+    steps:
+      - name: Download model artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: model-artifacts
+
+      - name: Report completion details
+        run: echo "'run completed by: Bavishya - 2022BCS0067\""
