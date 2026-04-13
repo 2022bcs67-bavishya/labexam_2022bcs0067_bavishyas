@@ -28,7 +28,8 @@ jobs:
           python -c "import json; m=json.load(open('metrics.json')); print(f\"MSE: {m['mse']:.6f}\"); print(f\"Rsquared: {m['r2']:.6f}\")"
 
       - name: Print candidate identity
-        run: echo "completed by: Bavishya S - 2022BCS0067"
+        run: |
+          echo "completed by: Bavishya S - 2022BCS0067"
 
       - name: Upload model artifacts
         uses: actions/upload-artifact@v4
@@ -48,4 +49,5 @@ jobs:
           name: model-artifacts
 
       - name: Report completion details
-        run: echo "'run completed by: Bavishya - 2022BCS0067\""
+        run: |
+          echo "'run completed by: Bavishya - 2022BCS0067\""
